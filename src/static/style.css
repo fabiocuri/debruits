@@ -1117,3 +1117,96 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.25); }
   margin-top: 2px;
   display: inline-block;
 }
+
+/* ── Mould & Deckle section ── */
+.dm-section {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  width: 100%;
+}
+
+.dm-title {
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: .1em;
+  margin-bottom: 28px;
+}
+
+.dm-block {
+  margin-bottom: 36px;
+}
+
+.dm-block-title {
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: .08em;
+  margin-bottom: 14px;
+  color: var(--txt2);
+}
+
+.dm-qty-note {
+  font-size: 20px;
+  font-weight: normal;
+  color: var(--txt3);
+}
+
+.dm-views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.dm-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dm-view-label {
+  font-size: 20px;
+  color: var(--txt3);
+  letter-spacing: .06em;
+}
+
+.dm-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--bg);
+}
+
+.dm-mat {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 22px;
+}
+
+.dm-mat th, .dm-mat td {
+  padding: 6px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.dm-mat th {
+  font-weight: bold;
+  color: var(--txt2);
+  font-size: 20px;
+  border-bottom: 2px solid var(--border2);
+}
+
+.dm-mat .dm-cat td {
+  background: var(--surface);
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--txt3);
+  letter-spacing: .08em;
+  padding: 4px 12px;
+}
+
+@media (max-width: 700px) {
+  .dm-views { grid-template-columns: 1fr; }
+}
