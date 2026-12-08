@@ -1,11 +1,8 @@
 'use strict';
 
-// Spread dimensions (2 pages side by side).
-// mini-poster pages are A5 → spread = A4 landscape (297 x 210 mm)
-// poster pages are A4      → spread = A3 landscape (420 x 297 mm)
+// Poster pages are A4 → spread = A3 landscape (420 x 297 mm)
 const ZINE_FORMATS = {
-  'mini-poster': { paperW: 297 / 25.4, paperH: 210 / 25.4 },  // A4 landscape
-  'poster':      { paperW: 420 / 25.4, paperH: 297 / 25.4 },  // A3 landscape
+  'poster': { paperW: 420 / 25.4, paperH: 297 / 25.4 },  // A3 landscape
 };
 
 // ── State ──────────────────────────────────────────────────────────────────────
@@ -16,7 +13,7 @@ const S = {
   config:            null,
   filter:            { series: '', format: '', lang: '', icon: '' },
   tab:               'prints',
-  gen:               { series: '', format: 'postcard', lang: 'pt', count: null, countMode: 'all', icon: null, iconScale: 3, selectedImage: null, customTitle: null, bw: false },
+  gen:               { series: '', format: 'poster', lang: 'pt', count: null, countMode: 'all', icon: null, iconScale: 3, selectedImage: null, customTitle: null, bw: false },
   busy:              false,
   activeItemIdx:     null,
   imagesSeries:      null,
@@ -30,7 +27,7 @@ const S = {
   zineFormatFilter:  '',
   zineLangFilter:    '',
   zineIconFilter:    '',
-  czineFormat:       'mini-poster',
+  czineFormat:       'poster',
   czineLang:         'pt',
   czineLayout:       [],
   czineTexts:        [],
@@ -51,7 +48,6 @@ const S = {
   czineM:            1,
   printGlobalScale:  100,
   edits:             {},
-  editSeries:        null,
   layout:            null,
   layoutSize:        null,
   stamp:             null,
@@ -92,6 +88,8 @@ async function boot() {
   try { S.thumbnails = await GET('/api/thumbnails'); } catch (_) { S.thumbnails = {}; }
   try { S.edits      = await GET('/api/edits');      } catch (_) { S.edits = {}; }
 
+  document.getElementById('panel-home').classList.add('active');
+
   const imageSeries = [...new Set(images.map(i => i.series).filter(Boolean))].sort();
   buildGenSeries(imageSeries);
   refreshPrintSeries();
@@ -99,6 +97,7 @@ async function boot() {
   renderPrints();
   renderText();
   renderImages();
+  document.querySelector('.main .inner').style.opacity = '1';
 }
 
 // ── Shared toolbar builder ───────────────────────────────────────────────────────
@@ -144,9 +143,6 @@ function buildFilterSidebar(container, context) {
   if (!container) return;
   const attr = context === 'zines' ? 'data-zfilter' : 'data-filter';
 
-  const formats = context === 'zines'
-    ? [['', 'All'], ['mini-poster', 'Mini Poster'], ['poster', 'Poster']]
-    : [['', 'All'], ['postcard', 'Postcard'], ['mini-poster', 'Mini Poster'], ['poster', 'Poster']];
   const langs = [['', 'All'], ['pt', 'PT'], ['en', 'EN'], ['es', 'ES'], ['fr', 'FR']];
 
   const seriesPillsId = context === 'zines' ? 'zine-pills-series' : 'pills-series';
@@ -162,10 +158,6 @@ function buildFilterSidebar(container, context) {
     <div class="filter-group">
       <span class="filter-label">Theme</span>
       <div class="pills" id="${seriesPillsId}"></div>
-    </div>
-    <div class="filter-group">
-      <span class="filter-label">Format</span>
-      <div class="pills">${pillRow(formats).replace(/\{K\}/g, 'format')}</div>
     </div>
     <div class="filter-group">
       <span class="filter-label">Lang</span>
@@ -326,8 +318,11 @@ function renderImages() {
     grid.innerHTML = series.map(s => {
       const imgs = byS[s];
       const thumbPath = S.thumbnails[s] || imgs[0].path;
+      const te = S.edits[thumbPath] || {};
+      const tb = te.brightness ?? 100, tc = te.contrast ?? 100;
+      const tf = (tb !== 100 || tc !== 100) ? ` style="filter:brightness(${tb}%) contrast(${tc}%)"` : '';
       return `<div class="img-tile" data-series="${s}">
-        <img src="/img/${thumbPath}" loading="lazy" alt="${s}">
+        <img src="/img/${thumbPath}" loading="lazy" alt="${s}"${tf}>
         <div class="img-tile-overlay">
           <div class="img-tile-name">${s}</div>
         </div>
@@ -357,8 +352,11 @@ function renderImages() {
 
     grid.innerHTML = items.map(img => {
       const isCover = img.path === coverPath;
+      const ie = S.edits[img.path] || {};
+      const ib = ie.brightness ?? 100, ic = ie.contrast ?? 100;
+      const imgF = (ib !== 100 || ic !== 100) ? ` style="filter:brightness(${ib}%) contrast(${ic}%)"` : '';
       return `<div class="img-tile img-card">
-        <img src="/img/${img.path}" loading="lazy" alt="${img.series}">
+        <img src="/img/${img.path}" loading="lazy" alt="${img.series}"${imgF}>
         <button class="set-cover-btn${isCover ? ' is-cover' : ''}" data-path="${img.path}" title="Set as theme cover">◉</button>
         <div class="img-tile-overlay">
           <div class="img-tile-meta">${img.width}x${img.height}</div>
@@ -370,7 +368,7 @@ function renderImages() {
     grid.querySelectorAll('.img-card').forEach((tile, i) => {
       tile.addEventListener('click', e => {
         if (e.target.closest('.set-cover-btn')) return;
-        openLb(items[i]);
+        openImageEditModal(items[i]);
       });
       tile.querySelector('.set-cover-btn').addEventListener('click', async e => {
         e.stopPropagation();
@@ -583,7 +581,7 @@ function closeGenModal() {
 
 async function openEditModal(t) {
   S.gen.series        = t.series   || '';
-  S.gen.format        = t.format   || 'postcard';
+  S.gen.format        = 'poster';
   S.gen.lang          = t.lang     || 'pt';
   S.gen.icon          = null;
   S.gen.iconScale     = 3;
@@ -1034,10 +1032,8 @@ function activateTab(tabId) {
   S.tab = tabId;
   S.imagesSeries = null;
   S.zinesImageSeries = null;
-  S.editSeries = null;
   S.zinesImageSelected.clear();
   if (tabId === 'zines') renderZines();
-  if (tabId === 'edit')  renderEditPanel();
 }
 
 function setupTabs() {
@@ -1048,22 +1044,19 @@ function setupTabs() {
 
 // ── Paper calculator ───────────────────────────────────────────────────────────
 function buildPaperTable() {
-  const formats = [
-    { id: 'postcard',    label: 'Postcard',    w: 10.5, h: 16 },
-    { id: 'mini-poster', label: 'Mini Poster', w: 16,   h: 26 },
-    { id: 'poster',      label: 'Poster',      w: 21,   h: 30 },
-  ];
-  for (const f of formats) {
-    const tbl = document.getElementById(`paper-table-${f.id}`);
-    let html = `<thead><tr><th></th><th>${f.label}<br><span class="paper-size">${f.w}x${f.h} cm</span></th></tr></thead><tbody>`;
-    for (let g = 1; g <= 20; g++) {
-      const gsm = Math.round(g / ((f.w * f.h) / 10000));
-      if (gsm > 300) continue;
-      html += `<tr><td class="paper-g">${g}g</td><td>${gsm} g/m<sup>2</sup></td></tr>`;
-    }
-    html += '</tbody>';
-    tbl.innerHTML = html;
+  const area = (40 * 36) / 10000;  // deckle opening 40x36cm → m²
+  const tbl = document.getElementById('paper-table-set');
+  if (!tbl) return;
+  let html = '<tbody>';
+  for (let g = 15; g <= 22; g++) {
+    const g2 = g + 8;
+    html += `<tr>
+      <td class="paper-g">${g}g</td><td>${Math.round(g / area)} g/m<sup>2</sup></td>
+      <td class="paper-g paper-g-sep">${g2}g</td><td>${Math.round(g2 / area)} g/m<sup>2</sup></td>
+    </tr>`;
   }
+  html += '</tbody>';
+  tbl.innerHTML = html;
 }
 
 // ── Zines panel ────────────────────────────────────────────────────────────────
@@ -1186,7 +1179,7 @@ function openZineEditModal(z) {
   S.czineLayout      = z.layout.map(item => ({ ...item }));
   S.czineSize        = { canvasW: z.canvasW || 680, canvasH: z.canvasH || 380 };
   S.czineBw          = !!z.bw;
-  S.czineFormat      = z.format || 'mini-poster';
+  S.czineFormat      = 'poster';
   S.czineLang        = z.lang   || 'pt';
   S.czineSpread       = 0;
   S.czineActivePgIdx  = null;
@@ -1562,7 +1555,7 @@ function buildCzineLayout(imageEntries, P = 1) {
 }
 
 function openCzinePreview() {
-  const newFormat = document.querySelector('[data-czf].active')?.dataset.czf || 'mini-poster';
+  const newFormat = document.querySelector('[data-czf].active')?.dataset.czf || 'poster';
   const newLang   = document.querySelector('#czine-pills-lang .pill.active')?.dataset.czl || 'pt';
 
   // Edit mode: layout already exists — just update format/lang and return to step 2.
@@ -2077,139 +2070,69 @@ function showHome() {
   renderImages();
 }
 
-// ── Edit section ───────────────────────────────────────────────────────────────
+// ── Image B/C edit modal ───────────────────────────────────────────────────────
 
-const _editDebounce = {};
+function openImageEditModal(item) {
+  const e   = S.edits[item.path] || {};
+  const initB = e.brightness ?? 100;
+  const initC = e.contrast   ?? 100;
+
+  const preview  = document.getElementById('img-edit-preview');
+  const bSlider  = document.getElementById('img-edit-b');
+  const cSlider  = document.getElementById('img-edit-c');
+  const bVal     = document.getElementById('img-edit-b-val');
+  const cVal     = document.getElementById('img-edit-c-val');
+  const modal    = document.getElementById('img-edit-modal');
+
+  preview.src          = `/img/${item.path}`;
+  preview.style.filter = `brightness(${initB}%) contrast(${initC}%)`;
+  bSlider.value = initB; bVal.textContent = initB;
+  cSlider.value = initC; cVal.textContent = initC;
+  modal.classList.remove('hidden');
+
+  const updatePreview = () => {
+    preview.style.filter = `brightness(${bSlider.value}%) contrast(${cSlider.value}%)`;
+    bVal.textContent = bSlider.value;
+    cVal.textContent = cSlider.value;
+  };
+  bSlider.oninput = cSlider.oninput = updatePreview;
+
+  document.getElementById('img-edit-save').onclick = async () => {
+    const nb = parseFloat(bSlider.value);
+    const nc = parseFloat(cSlider.value);
+    try {
+      if (nb === 100 && nc === 100) {
+        await DEL('/api/edits', { path: item.path });
+        delete S.edits[item.path];
+      } else {
+        await PUT('/api/edits', { path: item.path, brightness: nb, contrast: nc });
+        S.edits[item.path] = { brightness: nb, contrast: nc };
+      }
+    } catch (err) { console.error(err); }
+    modal.classList.add('hidden');
+    renderImages();
+  };
+
+  document.getElementById('img-edit-reset').onclick = async () => {
+    bSlider.value = 100; cSlider.value = 100;
+    bVal.textContent = 100; cVal.textContent = 100;
+    preview.style.filter = '';
+    try {
+      await DEL('/api/edits', { path: item.path });
+      delete S.edits[item.path];
+    } catch (err) { console.error(err); }
+    renderImages();
+  };
+
+  document.getElementById('img-edit-cancel').onclick = () => modal.classList.add('hidden');
+  modal.onclick = e => { if (e.target === modal) modal.classList.add('hidden'); };
+}
 
 async function DEL(url, body) {
   return (await _fetchWithTimeout(url, { method: 'DELETE', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) }, 30000)).json();
 }
 
-function renderEditPanel() {
-  const seriesGrid = document.getElementById('edit-series-grid');
-  const imageGrid  = document.getElementById('edit-image-grid');
-  const countBar   = document.getElementById('count-edit');
 
-  if (S.editSeries === null) {
-    imageGrid.classList.add('hidden');
-    seriesGrid.classList.remove('hidden');
-    if (countBar) { countBar.textContent = ''; countBar.classList.add('hidden'); }
-
-    const byS = {};
-    S.images.forEach(img => {
-      if (!byS[img.series]) byS[img.series] = [];
-      byS[img.series].push(img);
-    });
-    const series = Object.keys(byS).sort();
-
-    if (!series.length) {
-      seriesGrid.innerHTML = '<div class="empty">No images in Series/</div>';
-      return;
-    }
-
-    seriesGrid.innerHTML = series.map(s => {
-      const imgs      = byS[s];
-      const thumbPath = S.thumbnails[s] || imgs[0].path;
-      const hasEdits  = imgs.some(img => { const e = S.edits[img.path]; return e && (e.brightness !== 100 || e.contrast !== 100); });
-      return `<div class="img-tile edit-series-tile${hasEdits ? ' has-edits' : ''}" data-series="${s}">
-        <img src="/img/${thumbPath}" loading="lazy" alt="${s}">
-        <div class="img-tile-overlay">
-          <div class="img-tile-name">${s}</div>
-          ${hasEdits ? '<div class="edit-badge">Edited</div>' : ''}
-        </div>
-      </div>`;
-    }).join('');
-
-    seriesGrid.querySelectorAll('.edit-series-tile').forEach(tile => {
-      tile.addEventListener('click', () => {
-        S.editSeries = tile.dataset.series;
-        renderEditPanel();
-      });
-    });
-
-  } else {
-    seriesGrid.classList.add('hidden');
-    imageGrid.classList.remove('hidden');
-
-    const items = S.images.filter(i => i.series === S.editSeries).sort((a, b) => a.index - b.index);
-
-    if (countBar) {
-      countBar.innerHTML = `<button class="back-btn" id="edit-back">Back</button> <span>${S.editSeries} — ${items.length} ${items.length === 1 ? 'image' : 'images'}</span>`;
-      countBar.classList.remove('hidden');
-      document.getElementById('edit-back').addEventListener('click', () => {
-        S.editSeries = null;
-        renderEditPanel();
-      });
-    }
-
-    imageGrid.innerHTML = items.map(img => {
-      const e = S.edits[img.path] || {};
-      const b = e.brightness ?? 100;
-      const c = e.contrast   ?? 100;
-      const isEdited = b !== 100 || c !== 100;
-      return `<div class="edit-card" data-path="${img.path}">
-        <img class="edit-card-img" src="/img/${img.path}" loading="lazy" alt="${img.filename}">
-        <div class="edit-card-controls">
-          <div class="edit-ctrl-row">
-            <span class="edit-ctrl-label">B</span>
-            <input type="range" class="adj-slider edit-b-slider" min="0" max="300" value="${b}" data-path="${img.path}">
-            <span class="edit-ctrl-val edit-b-val">${b}</span>
-          </div>
-          <div class="edit-ctrl-row">
-            <span class="edit-ctrl-label">C</span>
-            <input type="range" class="adj-slider edit-c-slider" min="0" max="300" value="${c}" data-path="${img.path}">
-            <span class="edit-ctrl-val edit-c-val">${c}</span>
-          </div>
-          <button class="btn-secondary edit-reset-btn${isEdited ? '' : ' hidden'}" data-path="${img.path}">Reset</button>
-        </div>
-      </div>`;
-    }).join('');
-
-    imageGrid.querySelectorAll('.edit-card').forEach(card => {
-      const path    = card.dataset.path;
-      const bSlider = card.querySelector('.edit-b-slider');
-      const cSlider = card.querySelector('.edit-c-slider');
-      const bVal    = card.querySelector('.edit-b-val');
-      const cVal    = card.querySelector('.edit-c-val');
-      const resetBtn = card.querySelector('.edit-reset-btn');
-
-      const onSliderChange = () => {
-        const b = parseFloat(bSlider.value);
-        const c = parseFloat(cSlider.value);
-        bVal.textContent = b;
-        cVal.textContent = c;
-        const isEdited = b !== 100 || c !== 100;
-        resetBtn.classList.toggle('hidden', !isEdited);
-        clearTimeout(_editDebounce[path]);
-        _editDebounce[path] = setTimeout(async () => {
-          try {
-            if (b === 100 && c === 100) {
-              await DEL('/api/edits', { path });
-              delete S.edits[path];
-            } else {
-              await PUT('/api/edits', { path, brightness: b, contrast: c });
-              S.edits[path] = { brightness: b, contrast: c };
-            }
-          } catch (e) { console.error('Edit save failed:', e); }
-        }, 600);
-      };
-
-      bSlider.addEventListener('input', onSliderChange);
-      cSlider.addEventListener('input', onSliderChange);
-
-      resetBtn.addEventListener('click', async () => {
-        clearTimeout(_editDebounce[path]);
-        bSlider.value = 100; cSlider.value = 100;
-        bVal.textContent = 100; cVal.textContent = 100;
-        resetBtn.classList.add('hidden');
-        try {
-          await DEL('/api/edits', { path });
-          delete S.edits[path];
-        } catch (e) { console.error('Edit reset failed:', e); }
-      });
-    });
-  }
-}
 
 // ── Init ───────────────────────────────────────────────────────────────────────
 function init() {
@@ -2627,6 +2550,30 @@ function init() {
   });
 
   buildPaperTable();
+
+  document.querySelectorAll('.dm-mat tbody tr:not(.dm-cat)').forEach(row => {
+    const itemKey = row.cells[0]?.textContent?.trim();
+    if (!itemKey) return;
+    row.querySelectorAll('td[contenteditable]').forEach(td => {
+      const key = `dm-cell:${itemKey}:${td.dataset.col}`;
+      const saved = localStorage.getItem(key);
+      if (saved !== null) td.textContent = saved;
+      td.addEventListener('input', () => localStorage.setItem(key, td.textContent.trim()));
+      td.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+    });
+  });
+
+  const dmSets = document.getElementById('dm-sets');
+  if (dmSets) {
+    dmSets.addEventListener('change', function () {
+      const n = parseInt(this.value);
+      document.querySelectorAll('[data-base-qty]').forEach(td => {
+        td.textContent = parseInt(td.dataset.baseQty) * n;
+      });
+      const label = document.getElementById('dm-sets-label');
+      if (label) label.textContent = n === 1 ? '' : `- for ${n} sets`;
+    });
+  }
 
   boot();
 }

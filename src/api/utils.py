@@ -143,7 +143,7 @@ def parse_template(path: Path) -> dict | None:
         return None
     thumb = path.with_name(path.stem + "_thumb.png")
     return {
-        "format": meta.get("format", "postcard"),
+        "format": meta.get("format", "poster"),
         "series": series.upper(),
         "lang":   meta.get("lang", "pt"),
         "icon":   meta.get("icon"),

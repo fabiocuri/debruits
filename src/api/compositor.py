@@ -34,9 +34,7 @@ _DEFAULT_LAYOUT = {
     "line_width": 2,
 }
 _DEFAULT_FORMATS = {
-    "postcard":    {"size_px": (1240, 1949), "has_back": True},
-    "mini-poster": {"size_px": (1949, 3189), "has_back": True},
-    "poster":      {"size_px": (2480, 3602), "has_back": True},
+    "poster": {"size_px": (2480, 3602), "has_back": True},
 }
 _DEFAULT_TITLES = {
     "ALGAS":    {"pt": "ALGAS DE PERNAMBUCO",    "en": "ALGAE FROM PERNAMBUCO"},

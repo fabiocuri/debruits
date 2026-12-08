@@ -26,21 +26,20 @@ bp = Blueprint("zines", __name__)
 
 ZINE_DPI = 300
 ZINE_PAPER_SIZES = {
-    "mini-poster": (297 / 25.4, 210 / 25.4),
-    "poster":      (420 / 25.4, 297 / 25.4),
+    "poster": (420 / 25.4, 297 / 25.4),
 }
 
 
 # ── PDF imposition engine ──────────────────────────────────────────────────────
 
-def _make_zine_pdf(layout, canvas_w, canvas_h, bw=False, texts=None, fmt="mini-poster",
+def _make_zine_pdf(layout, canvas_w, canvas_h, bw=False, texts=None, fmt="poster",
                    icon_path=None):
     from PIL import ImageDraw, ImageFont
 
     if not layout:
         raise ValueError("empty layout")
 
-    page_w_in, page_h_in = ZINE_PAPER_SIZES.get(fmt, ZINE_PAPER_SIZES["mini-poster"])
+    page_w_in, page_h_in = ZINE_PAPER_SIZES.get(fmt, ZINE_PAPER_SIZES["poster"])
     spread_w = round(page_w_in * ZINE_DPI)
     spread_h = round(page_h_in * ZINE_DPI)
     scale    = spread_w / canvas_w
@@ -287,7 +286,7 @@ def api_zines():
             "layout":      meta.get("layout", []),
             "canvasW":     meta.get("canvasW", 680),
             "canvasH":     meta.get("canvasH", 380),
-            "format":      meta.get("format", "postcard"),
+            "format":      meta.get("format", "poster"),
             "lang":        meta.get("lang", ""),
             "bw":          meta.get("bw", False),
             "texts":       meta.get("texts", []),
@@ -307,7 +306,7 @@ def api_zines():
 def api_zine_create():
     data      = request.json or {}
     series    = data.get("series", "").upper()
-    fmt       = data.get("format", "postcard")
+    fmt       = data.get("format", "poster")
     layout    = data.get("layout", [])
     canvas_w  = int(data.get("canvasW", 680))
     canvas_h  = int(data.get("canvasH", 380))
@@ -449,7 +448,7 @@ def api_refresh_zines():
             continue
         series    = sidecar.get("series", "").strip().upper()
         lang      = sidecar.get("lang", "pt")
-        fmt       = sidecar.get("format", "mini-poster")
+        fmt       = sidecar.get("format", "poster")
         layout    = sidecar.get("layout", [])
         canvas_w  = int(sidecar.get("canvasW", 680))
         canvas_h  = int(sidecar.get("canvasH", 380))

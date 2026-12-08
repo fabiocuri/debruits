@@ -131,7 +131,7 @@ def api_layout_data(fp):
 def api_generate():
     data           = request.json or {}
     series         = data.get("series", "").strip().upper()
-    fmt            = data.get("format", "postcard")
+    fmt            = data.get("format", "poster")
     count          = data.get("count")
     icon_name      = data.get("icon")
     icon_path      = str(ICONS_DIR / icon_name) if icon_name else None
@@ -145,7 +145,7 @@ def api_generate():
     blank_theme = (series == "__BLANK__")
 
     try:
-        size_px = _mt.FORMATS.get(fmt, _mt.FORMATS["postcard"])["size_px"]
+        size_px = _mt.FORMATS.get(fmt, _mt.FORMATS["poster"])["size_px"]
         W, H    = size_px
 
         if blank_theme:
@@ -189,7 +189,7 @@ def api_compose():
     data         = request.json or {}
     layout       = data.get("layout", [])
     series       = data.get("series", "").strip().upper()
-    fmt          = data.get("format", "postcard")
+    fmt          = data.get("format", "poster")
     lang         = data.get("lang", "pt")
     icon_name    = data.get("icon")
     icon_path    = str(ICONS_DIR / icon_name) if icon_name else None
@@ -202,7 +202,7 @@ def api_compose():
         return jsonify({"ok": False, "error": "layout and series required"}), 400
 
     try:
-        size_px  = _mt.FORMATS.get(fmt, _mt.FORMATS["postcard"])["size_px"]
+        size_px  = _mt.FORMATS.get(fmt, _mt.FORMATS["poster"])["size_px"]
         W, H     = size_px
         out_dir  = TMPL_DIR / fmt.upper() / lang_to_dir(lang)
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -269,13 +269,13 @@ def api_refresh_prints():
             continue
         series      = sidecar.get("series", "").strip().upper()
         lang        = sidecar.get("lang", "pt")
-        fmt         = sidecar.get("format", "postcard")
+        fmt         = sidecar.get("format", "poster")
         icon_name   = sidecar.get("icon")
         icon_scale  = float(sidecar.get("iconScale", 1.0))
         bw          = bool(sidecar.get("bw", False))
         layout      = sidecar.get("layout", [])
         size_px     = tuple(sidecar.get(
-            "size_px", list(_mt.FORMATS.get(fmt, _mt.FORMATS["postcard"])["size_px"])))
+            "size_px", list(_mt.FORMATS.get(fmt, _mt.FORMATS["poster"])["size_px"])))
         blank_theme = (series == "__BLANK__")
         if not series or (not layout and not blank_theme):
             continue
