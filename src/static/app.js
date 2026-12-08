@@ -286,7 +286,6 @@ function printCard(t) {
     <div class="card-info">
       <div class="card-series">${t.series === '__BLANK__' ? 'No theme' : (t.series??'—')}</div>
       <div class="badges">
-        <span class="badge ${t.format??''}">${t.format??''}</span>
         ${langBadge}
       </div>
       <div class="card-meta">${fmtBytes(t.size_bytes)}<br>${fmtDate(t.modified)}</div>
@@ -1134,7 +1133,6 @@ function renderZinesGrid() {
       <div class="card-info">
         <div class="card-series">${z.series || '—'}</div>
         <div class="badges">
-          <span class="badge ${z.format || ''}">${z.format || ''}</span>
           ${z.lang ? `<span class="badge ${z.lang}">${z.lang.toUpperCase()}</span>` : ''}
         </div>
         <div class="card-meta">${fmtBytes(z.size_bytes)}<br>${fmtDate(z.modified)}</div>
@@ -1634,9 +1632,13 @@ function openCzinePreview() {
   renderCzineSpread(0);
 }
 
-function applyCzineItemFilter(img, brightness, contrast) {
+function applyCzineItemFilter(img, brightness, contrast, url) {
+  const ge  = url ? (S.edits[url] || {}) : {};
+  const gb  = ge.brightness ?? 100;
+  const gc  = ge.contrast   ?? 100;
   const bwS = S.czineBw ? ' grayscale(1)' : '';
-  img.style.filter = `brightness(${brightness}%) contrast(${contrast}%)${bwS}`;
+  const prefix = (gb !== 100 || gc !== 100) ? `brightness(${gb}%) contrast(${gc}%) ` : '';
+  img.style.filter = `${prefix}brightness(${brightness}%) contrast(${contrast}%)${bwS}`;
 }
 
 function refreshAllCzineItemFilters() {
@@ -1646,7 +1648,7 @@ function refreshAllCzineItemFilters() {
     if (!img || !item) return;
     const subIdx = box.dataset.subIdx !== undefined ? parseInt(box.dataset.subIdx) : -1;
     const src    = (subIdx >= 0 && item.images) ? item.images[subIdx] : item;
-    applyCzineItemFilter(img, src.brightness ?? 100, src.contrast ?? 100);
+    applyCzineItemFilter(img, src.brightness ?? 100, src.contrast ?? 100, src.url);
   });
 }
 
@@ -1707,7 +1709,7 @@ function renderSlotItem(canvas, absIdx) {
       const img = document.createElement('img');
       img.src = `/img/${sub.url}`;
       img.draggable = false;
-      applyCzineItemFilter(img, sub.brightness ?? 100, sub.contrast ?? 100);
+      applyCzineItemFilter(img, sub.brightness ?? 100, sub.contrast ?? 100, sub.url);
       box.appendChild(img);
       const handle = document.createElement('div');
       handle.className = 'resize-handle';
@@ -1730,7 +1732,7 @@ function renderSlotItem(canvas, absIdx) {
     const img = document.createElement('img');
     img.src       = `/img/${item.url}`;
     img.draggable = false;
-    applyCzineItemFilter(img, item.brightness, item.contrast);
+    applyCzineItemFilter(img, item.brightness, item.contrast, item.url);
     box.appendChild(img);
     const handle = document.createElement('div');
     handle.className = 'resize-handle';
@@ -2318,12 +2320,13 @@ function init() {
       sub.brightness = val;
       const box = document.querySelector(`#czine-spread-canvas [data-idx="${S.czineActivePgIdx}"][data-sub-idx="${S.czineActiveSubIdx}"]`);
       const img = box?.querySelector('img');
-      if (img) applyCzineItemFilter(img, sub.brightness ?? 100, sub.contrast ?? 100);
+      if (img) applyCzineItemFilter(img, sub.brightness ?? 100, sub.contrast ?? 100, sub.url);
     } else {
-      S.czineLayout[S.czineActivePgIdx].brightness = val;
+      const item = S.czineLayout[S.czineActivePgIdx];
+      item.brightness = val;
       const box = document.querySelector(`#czine-spread-canvas [data-idx="${S.czineActivePgIdx}"]:not([data-sub-idx])`);
       const img = box?.querySelector('img');
-      if (img) applyCzineItemFilter(img, S.czineLayout[S.czineActivePgIdx].brightness, S.czineLayout[S.czineActivePgIdx].contrast);
+      if (img) applyCzineItemFilter(img, item.brightness, item.contrast, item.url);
     }
   });
   document.getElementById('czine-pg-contrast').addEventListener('input', e => {
@@ -2335,12 +2338,13 @@ function init() {
       sub.contrast = val;
       const box = document.querySelector(`#czine-spread-canvas [data-idx="${S.czineActivePgIdx}"][data-sub-idx="${S.czineActiveSubIdx}"]`);
       const img = box?.querySelector('img');
-      if (img) applyCzineItemFilter(img, sub.brightness ?? 100, sub.contrast ?? 100);
+      if (img) applyCzineItemFilter(img, sub.brightness ?? 100, sub.contrast ?? 100, sub.url);
     } else {
-      S.czineLayout[S.czineActivePgIdx].contrast = val;
+      const item = S.czineLayout[S.czineActivePgIdx];
+      item.contrast = val;
       const box = document.querySelector(`#czine-spread-canvas [data-idx="${S.czineActivePgIdx}"]:not([data-sub-idx])`);
       const img = box?.querySelector('img');
-      if (img) applyCzineItemFilter(img, S.czineLayout[S.czineActivePgIdx].brightness, S.czineLayout[S.czineActivePgIdx].contrast);
+      if (img) applyCzineItemFilter(img, item.brightness, item.contrast, item.url);
     }
   });
 
