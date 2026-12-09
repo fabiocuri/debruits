@@ -1024,10 +1024,23 @@ async function saveConfig(btnEl) {
 }
 
 // ── Tabs ───────────────────────────────────────────────────────────────────────
+function activatePaperSub(subId) {
+  document.querySelectorAll('.paper-subtab').forEach(t => t.classList.toggle('active', t.dataset.paperSub === subId));
+  document.querySelectorAll('.paper-sub-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`paper-sub-${subId}`).classList.add('active');
+}
+
 function activateTab(tabId) {
   document.querySelectorAll('.home-tab').forEach(t => t.classList.toggle('active', t.dataset.homeTab === tabId));
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById(`panel-${tabId}`).classList.add('active');
+  const subnav = document.getElementById('paper-subnav');
+  if (tabId === 'paper') {
+    subnav.classList.remove('hidden');
+    if (!document.querySelector('.paper-sub-panel.active')) activatePaperSub('gramagem');
+  } else {
+    subnav.classList.add('hidden');
+  }
   S.tab = tabId;
   S.imagesSeries = null;
   S.zinesImageSeries = null;
@@ -1038,6 +1051,9 @@ function activateTab(tabId) {
 function setupTabs() {
   document.querySelectorAll('[data-home-tab]').forEach(btn => {
     btn.addEventListener('click', () => activateTab(btn.dataset.homeTab));
+  });
+  document.querySelectorAll('[data-paper-sub]').forEach(btn => {
+    btn.addEventListener('click', () => activatePaperSub(btn.dataset.paperSub));
   });
 }
 
@@ -2068,6 +2084,7 @@ function showHome() {
   document.querySelectorAll('.home-tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById('panel-home').classList.add('active');
+  document.getElementById('paper-subnav').classList.add('hidden');
   S.imagesSeries = null;
   renderImages();
 }

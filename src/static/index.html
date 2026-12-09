@@ -26,6 +26,15 @@
       <button class="home-tab" data-home-tab="zines">Zines</button>
       <button class="home-tab" data-home-tab="paper">Paper</button>
     </div>
+    <!-- ── Paper sub-nav (shown only when Paper tab is active) ── -->
+    <div class="paper-subnav hidden" id="paper-subnav">
+      <button class="paper-subtab" data-paper-sub="gramagem">Gramagem</button>
+      <button class="paper-subtab" data-paper-sub="material">Material</button>
+      <button class="paper-subtab" data-paper-sub="deckle">Deckle</button>
+      <button class="paper-subtab" data-paper-sub="mould">Mould</button>
+      <button class="paper-subtab" data-paper-sub="acabamento">Acabamento</button>
+      <button class="paper-subtab" data-paper-sub="etapas">Etapas</button>
+    </div>
 
     <div class="inner">
 
@@ -64,53 +73,65 @@
       </div>
 
       <div class="panel paper-panel" id="panel-paper">
+
+        <!-- ── Gramagem ── -->
+        <div class="paper-sub-panel" id="paper-sub-gramagem">
         <div class="paper-section">
           <div class="paper-section-title">50x50cm Conjunto</div>
           <table class="paper-table" id="paper-table-set"></table>
         </div>
+        </div><!-- end paper-sub-gramagem -->
 
-        <!-- ── Mould & Deckle ── -->
+        <!-- Material sub-panel -->
+        <div class="paper-sub-panel" id="paper-sub-material">
         <div class="dm-section">
-
-          <!-- SET -->
           <div class="dm-block">
             <div class="dm-block-title">Conjunto</div>
-            <table class="dm-mat dm-mat-simple">
-              <thead><tr><th>Item</th><th>Qtd</th><th>Preço</th><th>Unidade</th></tr></thead>
-              <tbody>
-                <tr><td>Ripa 40x2x1cm (deckle)</td><td>4</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Ripa 40x2x3cm (mould)</td><td>4</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Ripa 40x1x1cm (suporte)</td><td>8</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Ripa 36x1x1cm (suporte)</td><td>9</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Ripa 40x3x1cm (acabamento)</td><td>2</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Ripa 44x3x1cm (acabamento)</td><td>2</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Parafuso Central Inox M5x40mm</td><td>8</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Parafuso Suporte Inox M4x40mm</td><td>34</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Parafuso Acabamento Inox M4x25mm</td><td>20</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Grampo Inox 16mm</td><td>50</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Malha Inox 16 (1,36mm)</td><td>1/2</td><td contenteditable="true" data-col="preco">R$49,99</td><td contenteditable="true" data-col="unidade">100x50cm</td></tr>
-                <tr><td>Malha Inox 30 (0,62mm)</td><td>1/2</td><td contenteditable="true" data-col="preco">R$78,99</td><td contenteditable="true" data-col="unidade">100x50cm</td></tr>
-                <tr><td>Malha Inox 50 (0,33mm)</td><td>1/2</td><td contenteditable="true" data-col="preco">R$78,96</td><td contenteditable="true" data-col="unidade">100x50cm</td></tr>
-                <tr><td>Malha Inox 60 (0,26mm)</td><td>1/2</td><td contenteditable="true" data-col="preco">R$78,99</td><td contenteditable="true" data-col="unidade">100x50cm</td></tr>
-                <tr><td>Malha Inox 80 (0,12mm)</td><td>1/2</td><td contenteditable="true" data-col="preco">R$78,98</td><td contenteditable="true" data-col="unidade">100x50cm</td></tr>
-                <tr><td>Verniz</td><td>-</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">lata</td></tr>
-                <tr><td>Cola de madeira</td><td>-</td><td contenteditable="true" data-col="preco">R$28,07</td><td contenteditable="true" data-col="unidade">1kg</td></tr>
-                <tr><td>Luva</td><td>-</td><td contenteditable="true" data-col="preco">R$8,91</td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Lixa Madeira 220</td><td>-</td><td contenteditable="true" data-col="preco">R$0,48</td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Pincel</td><td>-</td><td contenteditable="true" data-col="preco">R$6,08</td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Óculos protetor</td><td>-</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">un</td></tr>
-                <tr><td>Mascara</td><td>-</td><td contenteditable="true" data-col="preco"></td><td contenteditable="true" data-col="unidade">un</td></tr>
-              </tbody>
-            </table>
+            <div class="dm-mat-pair">
+              <table class="dm-mat dm-mat-simple">
+                <thead><tr><th>Item</th><th>Qtd</th><th>Preço</th></tr></thead>
+                <tbody>
+                  <tr><td>Ripa 40x2x1cm (deckle)</td><td>4</td><td contenteditable="true" data-col="preco"></td></tr>
+                  <tr><td>Ripa 40x2x3cm (mould)</td><td>4</td><td contenteditable="true" data-col="preco"></td></tr>
+                  <tr><td>Ripa 40x1x1cm (suporte)</td><td>8</td><td contenteditable="true" data-col="preco"></td></tr>
+                  <tr><td>Ripa 36x1x1cm (suporte)</td><td>9</td><td contenteditable="true" data-col="preco"></td></tr>
+                  <tr><td>Ripa 40x3x1cm (acabamento)</td><td>2</td><td contenteditable="true" data-col="preco"></td></tr>
+                  <tr><td>Ripa 44x3x1cm (acabamento)</td><td>2</td><td contenteditable="true" data-col="preco"></td></tr>
+                  <tr><td>Parafuso Central Inox M5x40mm</td><td>8</td><td contenteditable="true" data-col="preco"></td></tr>
+                  <tr><td>Parafuso Suporte Inox M4x40mm</td><td>34</td><td contenteditable="true" data-col="preco"></td></tr>
+                  <tr><td>Parafuso Acabamento Inox M4x25mm</td><td>20</td><td contenteditable="true" data-col="preco"></td></tr>
+                  <tr><td>Grampo Inox 16mm</td><td>50</td><td contenteditable="true" data-col="preco"></td></tr>
+                  <tr><td>Verniz (lata)</td><td>-</td><td contenteditable="true" data-col="preco"></td></tr>
+                </tbody>
+              </table>
+              <table class="dm-mat dm-mat-simple">
+                <thead><tr><th>Item</th><th>Qtd</th><th>Preço</th></tr></thead>
+                <tbody>
+                  <tr><td>Malha Inox 16 (1,36mm) - 50x50cm</td><td>1</td><td contenteditable="true" data-col="preco">R$25,00</td></tr>
+                  <tr><td>Malha Inox 30 (0,62mm) - 50x50cm</td><td>1</td><td contenteditable="true" data-col="preco">R$39,50</td></tr>
+                  <tr><td>Malha Inox 50 (0,33mm) - 50x50cm</td><td>1</td><td contenteditable="true" data-col="preco">R$39,48</td></tr>
+                  <tr><td>Malha Inox 60 (0,26mm) - 50x50cm</td><td>1</td><td contenteditable="true" data-col="preco">R$39,50</td></tr>
+                  <tr><td>Malha Inox 80 (0,12mm) - 50x50cm</td><td>1</td><td contenteditable="true" data-col="preco">R$39,49</td></tr>
+                  <tr><td>Cola de madeira (1kg)</td><td>-</td><td contenteditable="true" data-col="preco">R$28,07</td></tr>
+                  <tr><td>Luva</td><td>-</td><td contenteditable="true" data-col="preco">R$8,91</td></tr>
+                  <tr><td>Lixa Madeira 220</td><td>-</td><td contenteditable="true" data-col="preco">R$0,48</td></tr>
+                  <tr><td>Pincel</td><td>-</td><td contenteditable="true" data-col="preco">R$6,08</td></tr>
+                  <tr><td>Óculos protetor</td><td>-</td><td contenteditable="true" data-col="preco"></td></tr>
+                  <tr><td>Mascara</td><td>-</td><td contenteditable="true" data-col="preco"></td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
+        </div><!-- end dm-section material -->
+        </div><!-- end paper-sub-material -->
 
-          <!-- Deckle -->
+        <!-- Deckle sub-panel -->
+        <div class="paper-sub-panel" id="paper-sub-deckle">
+        <div class="dm-section">
           <div class="dm-block">
             <div class="dm-block-title">Deckle</div>
             <div class="dm-block-row">
-              <div class="dm-views-col">
-
-              <div class="dm-view">
+              <div class="dm-view dm-view-top">
 
                 <svg class="dm-svg" viewBox="-8 -8 72 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
                   <rect x="0" y="0" width="2" height="44" fill="#e2c99a" stroke="#7a5230" stroke-width="0.4"/>
@@ -138,6 +159,7 @@
                 </svg>
               </div>
 
+              <div class="dm-views-col">
               <div class="dm-view">
 
                 <svg class="dm-svg" viewBox="-8 -10 72 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -194,13 +216,16 @@
             </div>
           </div>
 
-          <!-- Mould -->
+        </div><!-- end dm-section deckle -->
+        </div><!-- end paper-sub-deckle -->
+
+        <!-- Mould sub-panel -->
+        <div class="paper-sub-panel" id="paper-sub-mould">
+        <div class="dm-section">
           <div class="dm-block">
             <div class="dm-block-title">Mould</div>
             <div class="dm-block-row">
-              <div class="dm-views-col">
-
-              <div class="dm-view">
+              <div class="dm-view dm-view-top">
 
                 <svg class="dm-svg" viewBox="-8 -8 72 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
                   <rect x="2" y="2" width="36" height="40" fill="#e0e0e0"/>
@@ -244,6 +269,7 @@
                 </svg>
               </div>
 
+              <div class="dm-views-col">
               <!-- 8 horizontal bars (Y-Z view, looking in X direction) -->
               <div class="dm-view">
                 <svg class="dm-svg" viewBox="-8 -10 72 22" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -398,10 +424,69 @@
             </div>
           </div>
 
-          <!-- Finishing -->
+        </div><!-- end dm-section mould -->
+        </div><!-- end paper-sub-mould -->
+
+        <!-- Acabamento sub-panel -->
+        <div class="paper-sub-panel" id="paper-sub-acabamento">
+        <div class="dm-section">
           <div class="dm-block">
             <div class="dm-block-title">Acabamento</div>
             <div class="dm-block-row">
+              <!-- Vista superior (esquerda) -->
+              <div class="dm-view dm-view-top">
+                <svg class="dm-svg" viewBox="-8 -8 72 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                  <!-- Mould: área da malha -->
+                  <rect x="2" y="2" width="36" height="40" fill="#e0e0e0"/>
+                  <!-- Barras horizontais -->
+                  <g stroke="#b8956e" stroke-width="0.9" opacity="0.75">
+                    <line x1="2" y1="6" x2="38" y2="6"/><line x1="2" y1="10" x2="38" y2="10"/>
+                    <line x1="2" y1="14" x2="38" y2="14"/><line x1="2" y1="18" x2="38" y2="18"/>
+                    <line x1="2" y1="22" x2="38" y2="22"/>
+                    <line x1="2" y1="26" x2="38" y2="26"/><line x1="2" y1="30" x2="38" y2="30"/>
+                    <line x1="2" y1="34" x2="38" y2="34"/><line x1="2" y1="38" x2="38" y2="38"/>
+                  </g>
+                  <!-- Barras verticais -->
+                  <g stroke="#b8956e" stroke-width="0.9" opacity="0.75">
+                    <line x1="6" y1="2" x2="6" y2="42"/><line x1="10" y1="2" x2="10" y2="42"/>
+                    <line x1="14" y1="2" x2="14" y2="42"/><line x1="18" y1="2" x2="18" y2="42"/>
+                    <line x1="22" y1="2" x2="22" y2="42"/>
+                    <line x1="26" y1="2" x2="26" y2="42"/><line x1="30" y1="2" x2="30" y2="42"/>
+                    <line x1="34" y1="2" x2="34" y2="42"/>
+                  </g>
+                  <!-- Moldura externa do mould -->
+                  <rect x="0" y="0" width="2" height="44" fill="#e2c99a" stroke="#7a5230" stroke-width="0.4"/>
+                  <rect x="38" y="0" width="2" height="44" fill="#e2c99a" stroke="#7a5230" stroke-width="0.4"/>
+                  <rect x="0" y="0" width="40" height="2" fill="#e2c99a" stroke="#7a5230" stroke-width="0.4"/>
+                  <rect x="0" y="42" width="40" height="2" fill="#e2c99a" stroke="#7a5230" stroke-width="0.4"/>
+                  <!-- Ripas de acabamento (vista de cima, 1cm de profundidade) -->
+                  <rect x="-1" y="0" width="1" height="44" fill="#f8eecc" stroke="#b89050" stroke-width="0.3"/>
+                  <rect x="40" y="0" width="1" height="44" fill="#f8eecc" stroke="#b89050" stroke-width="0.3"/>
+                  <rect x="0" y="-1" width="40" height="1" fill="#f8eecc" stroke="#b89050" stroke-width="0.3"/>
+                  <rect x="0" y="44" width="40" height="1" fill="#f8eecc" stroke="#b89050" stroke-width="0.3"/>
+                  <!-- Deckle por cima (janela de papel + moldura sobreposta) -->
+                  <rect x="2" y="2" width="36" height="40" fill="#f9f7f4" fill-opacity="0.82"/>
+                  <rect x="0" y="0" width="2" height="44" fill="#d4b472" fill-opacity="0.65" stroke="#5a3010" stroke-width="0.5"/>
+                  <rect x="38" y="0" width="2" height="44" fill="#d4b472" fill-opacity="0.65" stroke="#5a3010" stroke-width="0.5"/>
+                  <rect x="0" y="0" width="40" height="2" fill="#d4b472" fill-opacity="0.65" stroke="#5a3010" stroke-width="0.5"/>
+                  <rect x="0" y="42" width="40" height="2" fill="#d4b472" fill-opacity="0.65" stroke="#5a3010" stroke-width="0.5"/>
+                  <!-- Labels internos -->
+                  <text x="20" y="18" text-anchor="middle" font-size="3" fill="#000" font-family="inherit" font-weight="bold">deckle + mould</text>
+                  <text x="20" y="22" text-anchor="middle" font-size="3" fill="#000" font-family="inherit" font-weight="bold">+ acabamento</text>
+                  <text x="20" y="26" text-anchor="middle" font-size="3" fill="#000" font-family="inherit" font-weight="bold">36 x 40 cm</text>
+                  <!-- Dimensão total largura (com acabamento) -->
+                  <g stroke="#000" stroke-width="0.3" fill="none">
+                    <line x1="-1" y1="-4" x2="41" y2="-4"/><line x1="-1" y1="-3" x2="-1" y2="-5"/><line x1="41" y1="-3" x2="41" y2="-5"/>
+                  </g>
+                  <text x="20" y="-5.5" text-anchor="middle" font-size="3" fill="#000" font-family="inherit" font-weight="bold">42 cm</text>
+                  <!-- Dimensão total altura (com acabamento) -->
+                  <g stroke="#000" stroke-width="0.3" fill="none">
+                    <line x1="44" y1="-1" x2="44" y2="45"/><line x1="42.5" y1="-1" x2="45.5" y2="-1"/><line x1="42.5" y1="45" x2="45.5" y2="45"/>
+                  </g>
+                  <text x="47" y="23" text-anchor="start" font-size="3" fill="#000" font-family="inherit" font-weight="bold">46 cm</text>
+                </svg>
+              </div>
+              <!-- Vistas laterais (direita, empilhadas) -->
               <div class="dm-views-col">
               <!-- 40cm face with acabamento -->
               <div class="dm-view">
@@ -476,65 +561,16 @@
                 </svg>
               </div>
 
-              <!-- Vista de cima: deckle + mould + acabamento -->
-              <div class="dm-view">
-                <svg class="dm-svg" viewBox="-12 -12 74 74" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-                  <!-- Mould: área da malha -->
-                  <rect x="2" y="2" width="36" height="40" fill="#e0e0e0"/>
-                  <!-- Barras horizontais -->
-                  <g stroke="#b8956e" stroke-width="0.9" opacity="0.75">
-                    <line x1="2" y1="6" x2="38" y2="6"/><line x1="2" y1="10" x2="38" y2="10"/>
-                    <line x1="2" y1="14" x2="38" y2="14"/><line x1="2" y1="18" x2="38" y2="18"/>
-                    <line x1="2" y1="22" x2="38" y2="22"/>
-                    <line x1="2" y1="26" x2="38" y2="26"/><line x1="2" y1="30" x2="38" y2="30"/>
-                    <line x1="2" y1="34" x2="38" y2="34"/><line x1="2" y1="38" x2="38" y2="38"/>
-                  </g>
-                  <!-- Barras verticais -->
-                  <g stroke="#b8956e" stroke-width="0.9" opacity="0.75">
-                    <line x1="6" y1="2" x2="6" y2="42"/><line x1="10" y1="2" x2="10" y2="42"/>
-                    <line x1="14" y1="2" x2="14" y2="42"/><line x1="18" y1="2" x2="18" y2="42"/>
-                    <line x1="22" y1="2" x2="22" y2="42"/>
-                    <line x1="26" y1="2" x2="26" y2="42"/><line x1="30" y1="2" x2="30" y2="42"/>
-                    <line x1="34" y1="2" x2="34" y2="42"/>
-                  </g>
-                  <!-- Moldura externa do mould -->
-                  <rect x="0" y="0" width="2" height="44" fill="#e2c99a" stroke="#7a5230" stroke-width="0.4"/>
-                  <rect x="38" y="0" width="2" height="44" fill="#e2c99a" stroke="#7a5230" stroke-width="0.4"/>
-                  <rect x="0" y="0" width="40" height="2" fill="#e2c99a" stroke="#7a5230" stroke-width="0.4"/>
-                  <rect x="0" y="42" width="40" height="2" fill="#e2c99a" stroke="#7a5230" stroke-width="0.4"/>
-                  <!-- Ripas de acabamento (vista de cima, 1cm de profundidade) -->
-                  <rect x="-1" y="0" width="1" height="44" fill="#f8eecc" stroke="#b89050" stroke-width="0.3"/>
-                  <rect x="40" y="0" width="1" height="44" fill="#f8eecc" stroke="#b89050" stroke-width="0.3"/>
-                  <rect x="0" y="-1" width="40" height="1" fill="#f8eecc" stroke="#b89050" stroke-width="0.3"/>
-                  <rect x="0" y="44" width="40" height="1" fill="#f8eecc" stroke="#b89050" stroke-width="0.3"/>
-                  <!-- Deckle por cima (janela de papel + moldura sobreposta) -->
-                  <rect x="2" y="2" width="36" height="40" fill="#f9f7f4" fill-opacity="0.82"/>
-                  <rect x="0" y="0" width="2" height="44" fill="#d4b472" fill-opacity="0.65" stroke="#5a3010" stroke-width="0.5"/>
-                  <rect x="38" y="0" width="2" height="44" fill="#d4b472" fill-opacity="0.65" stroke="#5a3010" stroke-width="0.5"/>
-                  <rect x="0" y="0" width="40" height="2" fill="#d4b472" fill-opacity="0.65" stroke="#5a3010" stroke-width="0.5"/>
-                  <rect x="0" y="42" width="40" height="2" fill="#d4b472" fill-opacity="0.65" stroke="#5a3010" stroke-width="0.5"/>
-                  <!-- Labels internos -->
-                  <text x="20" y="20" text-anchor="middle" font-size="2.5" fill="#aaa" font-family="inherit">malha</text>
-                  <text x="20" y="24" text-anchor="middle" font-size="2" fill="#bbb" font-family="inherit">36 x 40 cm</text>
-                  <!-- Dimensão total largura (com acabamento) -->
-                  <g stroke="#000" stroke-width="0.3" fill="none">
-                    <line x1="-1" y1="-6" x2="41" y2="-6"/><line x1="-1" y1="-5" x2="-1" y2="-7"/><line x1="41" y1="-5" x2="41" y2="-7"/>
-                  </g>
-                  <text x="20" y="-7.5" text-anchor="middle" font-size="2.5" fill="#000" font-family="inherit" font-weight="bold">42 cm</text>
-                  <!-- Dimensão total altura (com acabamento) -->
-                  <g stroke="#000" stroke-width="0.3" fill="none">
-                    <line x1="44" y1="-1" x2="44" y2="45"/><line x1="42.5" y1="-1" x2="45.5" y2="-1"/><line x1="42.5" y1="45" x2="45.5" y2="45"/>
-                  </g>
-                  <text x="47" y="23" text-anchor="start" font-size="2.5" fill="#000" font-family="inherit" font-weight="bold">46 cm</text>
-                  <!-- Legenda -->
-                  <text x="20" y="52" text-anchor="middle" font-size="2.5" fill="#5a3010" font-family="inherit">deckle + mould + acabamento</text>
-                </svg>
-              </div>
-              </div>
+              </div><!-- end dm-views-col -->
             </div>
           </div>
 
-          <!-- Steps -->
+        </div><!-- end dm-section acabamento -->
+        </div><!-- end paper-sub-acabamento -->
+
+        <!-- Etapas sub-panel -->
+        <div class="paper-sub-panel" id="paper-sub-etapas">
+        <div class="dm-section">
           <div class="dm-block">
             <div class="dm-block-title">Etapas</div>
             <div class="dm-flow">
@@ -554,8 +590,10 @@
             </div>
           </div>
 
-        </div>
-      </div>
+        </div><!-- end dm-section etapas -->
+        </div><!-- end paper-sub-etapas -->
+
+      </div><!-- end panel-paper -->
 
 
     </div>
