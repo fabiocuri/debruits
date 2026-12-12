@@ -1,0 +1,37 @@
+name: Semgrep
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+
+jobs:
+  semgrep:
+    name: Semgrep (static analysis)
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Semgrep
+        run: >
+          semgrep ci
+          --sarif --output semgrep.sarif
+          --config "p/python"
+          --config "p/flask"
+          --config "p/security-audit"
+          --config "p/secrets"
+          --include "src/api/**"
+        continue-on-error: true
+
+      - name: Upload results to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: semgrep.sarif
