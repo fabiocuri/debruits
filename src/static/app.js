@@ -1025,22 +1025,25 @@ async function saveConfig(btnEl) {
 
 // ── Tabs ───────────────────────────────────────────────────────────────────────
 function activatePaperSub(subId) {
-  document.querySelectorAll('.paper-subtab').forEach(t => t.classList.toggle('active', t.dataset.paperSub === subId));
+  document.querySelectorAll('.paper-subtab[data-paper-sub]').forEach(t => t.classList.toggle('active', t.dataset.paperSub === subId));
   document.querySelectorAll('.paper-sub-panel').forEach(p => p.classList.remove('active'));
   document.getElementById(`paper-sub-${subId}`).classList.add('active');
+}
+
+function activateResearchSub(subId) {
+  document.querySelectorAll('.paper-subtab[data-research-sub]').forEach(t => t.classList.toggle('active', t.dataset.researchSub === subId));
+  document.querySelectorAll(`#panel-research .paper-sub-panel`).forEach(p => p.classList.remove('active'));
+  document.getElementById(`research-sub-${subId}`).classList.add('active');
 }
 
 function activateTab(tabId) {
   document.querySelectorAll('.home-tab').forEach(t => t.classList.toggle('active', t.dataset.homeTab === tabId));
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById(`panel-${tabId}`).classList.add('active');
-  const subnav = document.getElementById('paper-subnav');
-  if (tabId === 'paper') {
-    subnav.classList.remove('hidden');
-    if (!document.querySelector('.paper-sub-panel.active')) activatePaperSub('gramagem');
-  } else {
-    subnav.classList.add('hidden');
-  }
+  document.getElementById('paper-subnav').classList.toggle('hidden', tabId !== 'paper');
+  document.getElementById('research-subnav').classList.toggle('hidden', tabId !== 'research');
+  if (tabId === 'paper' && !document.querySelector('#panel-paper .paper-sub-panel.active')) activatePaperSub('gramagem');
+  if (tabId === 'research' && !document.querySelector('#panel-research .paper-sub-panel.active')) activateResearchSub('fibras');
   S.tab = tabId;
   S.imagesSeries = null;
   S.zinesImageSeries = null;
@@ -1054,6 +1057,9 @@ function setupTabs() {
   });
   document.querySelectorAll('[data-paper-sub]').forEach(btn => {
     btn.addEventListener('click', () => activatePaperSub(btn.dataset.paperSub));
+  });
+  document.querySelectorAll('[data-research-sub]').forEach(btn => {
+    btn.addEventListener('click', () => activateResearchSub(btn.dataset.researchSub));
   });
 }
 
@@ -2085,6 +2091,7 @@ function showHome() {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById('panel-home').classList.add('active');
   document.getElementById('paper-subnav').classList.add('hidden');
+  document.getElementById('research-subnav').classList.add('hidden');
   S.imagesSeries = null;
   renderImages();
 }

@@ -25,6 +25,16 @@
       <button class="home-tab" data-home-tab="prints">Prints</button>
       <button class="home-tab" data-home-tab="zines">Zines</button>
       <button class="home-tab" data-home-tab="paper">Paper</button>
+      <button class="home-tab" data-home-tab="research">Research</button>
+    </div>
+    <!-- ── Research sub-nav ── -->
+    <div class="paper-subnav hidden" id="research-subnav">
+      <button class="paper-subtab" data-research-sub="fibras">Fibras</button>
+      <button class="paper-subtab" data-research-sub="formulacao">Formulação</button>
+      <button class="paper-subtab" data-research-sub="colagem">Colagem</button>
+      <button class="paper-subtab" data-research-sub="producao">Produção</button>
+      <button class="paper-subtab" data-research-sub="testes">Testes</button>
+      <button class="paper-subtab" data-research-sub="conservacao">Conservação</button>
     </div>
     <!-- ── Paper sub-nav (shown only when Paper tab is active) ── -->
     <div class="paper-subnav hidden" id="paper-subnav">
@@ -594,6 +604,286 @@
         </div><!-- end paper-sub-etapas -->
 
       </div><!-- end panel-paper -->
+
+      <!-- ── Research panel ── -->
+      <div class="panel" id="panel-research">
+
+        <!-- Fibras -->
+        <div class="paper-sub-panel" id="research-sub-fibras">
+          <div class="res-block">
+            <div class="dm-block-title">Seleção de Fibras</div>
+            <p class="res-lead">A matéria-prima define a qualidade e a durabilidade do papel. Identifique sempre a origem das fibras para manter consistência lote a lote.</p>
+            <div class="res-cols">
+              <div class="res-col">
+                <div class="res-col-title res-col-ok">Fibras recomendadas</div>
+                <ul class="res-list">
+                  <li><strong>Algodão</strong> - fibra longa, sem lignina, alta durabilidade</li>
+                  <li><strong>Linho</strong> - muito resistente, excelente para papel artístico de longa conservação</li>
+                  <li><strong>Papel branco de escritório</strong> - origem conhecida, sem impressão ou revestimento</li>
+                </ul>
+              </div>
+              <div class="res-col">
+                <div class="res-col-title res-col-avoid">Evitar nesta linha</div>
+                <ul class="res-list">
+                  <li><strong>Jornal</strong> - contém lignina, amarela rapidamente</li>
+                  <li><strong>Papelão</strong> - composição desconhecida, acelera deterioração ácida</li>
+                  <li><strong>Papel colorido ou impresso</strong> - tintas e corantes comprometem o pH</li>
+                  <li><strong>Misturas variadas</strong> - reservar para linha artística, não de durabilidade</li>
+                </ul>
+              </div>
+            </div>
+            <div class="res-note">Separe a linha de papéis duráveis (algodão/linho) dos papéis artísticos com misturas variadas. A contaminação cruzada compromete toda a qualidade do lote.</div>
+          </div>
+        </div>
+
+        <!-- Formulação -->
+        <div class="paper-sub-panel" id="research-sub-formulacao">
+          <div class="res-block">
+            <div class="dm-block-title">Formulação do Vat</div>
+            <p class="res-lead">Proporções base por 100 g de fibra seca. Altere uma variável por vez e registre cada lote.</p>
+
+            <table class="res-table">
+              <thead><tr><th>Ingrediente</th><th>Quantidade</th><th>Função</th></tr></thead>
+              <tbody>
+                <tr><td>Polpa selecionada</td><td>100 g (fibra seca)</td><td>Base estrutural da folha</td></tr>
+                <tr><td>Carbonato de cálcio puro (CaCO₃)</td><td>3 a 5 g</td><td>Carga mineral e reserva alcalina</td></tr>
+                <tr><td>Água limpa</td><td>conforme necessário</td><td>Suspender e distribuir as fibras</td></tr>
+                <tr><td>Extrato de linhaça (opcional)</td><td>pequena dose, a testar</td><td>Auxiliar de formação, melhora uniformidade</td></tr>
+              </tbody>
+            </table>
+
+            <div class="dm-block-title" style="font-size:20px;margin-top:28px;">Como incorporar o CaCO₃</div>
+            <ol class="res-steps">
+              <li>Disperse o pó em água, mexendo até não haver grumos visíveis.</li>
+              <li>Adicione gradualmente à polpa já hidratada e misture de forma uniforme.</li>
+              <li>Forme folhas de teste e compare opacidade, retenção e resistência.</li>
+              <li>Comece com 3 g por 100 g de fibra seca; teste também com 5 g para comparar.</li>
+            </ol>
+            <div class="res-caution"><strong>Atenção:</strong> parte do CaCO₃ sai com a água durante a formação — a folha final pode ter menos reserva do que o adicionado. Excesso enfraquece a ligação entre fibras. Use carbonato puro; não substitua por pó de giz ou produtos com aditivos.</div>
+
+            <div class="dm-block-title" style="font-size:20px;margin-top:28px;">Extrato de Linhaça</div>
+            <p>Libera mucilagem que mantém as fibras suspensas e melhora a uniformidade — é um auxiliar de formação, não um conservante.</p>
+            <ol class="res-steps">
+              <li>1 colher de sopa de sementes em 250 ml de água.</li>
+              <li>Fervura branda por ~10 minutos, mexendo, até a água ficar viscosa.</li>
+              <li>Coe ainda morna com peneira fina ou tecido limpo. Deixe esfriar.</li>
+              <li>Adicione uma pequena dose ao vat e faça uma folha de teste.</li>
+              <li>Aumente gradualmente só se a formação melhorar sem prejudicar a drenagem.</li>
+            </ol>
+            <div class="res-caution"><strong>Higiene:</strong> prepare pequenas quantidades, mantenha refrigerado e use logo. Descarte se houver odor, bolor ou alteração de cor. A linhaça não impede fungos no papel acabado.</div>
+          </div>
+        </div>
+
+        <!-- Colagem -->
+        <div class="paper-sub-panel" id="research-sub-colagem">
+          <div class="res-block">
+            <div class="dm-block-title">Colagem Superficial com Amido</div>
+            <p class="res-lead">Para papel destinado à escrita e impressão, a colagem superficial com amido reduz a absorção excessiva e limita o espalhamento de tinta. Aplica-se após a secagem completa.</p>
+
+            <div class="dm-block-title" style="font-size:20px;">Receita base</div>
+            <ol class="res-steps">
+              <li>Misture 5 g de amido de arroz ou trigo em 500 ml de água fria.</li>
+              <li>Aqueça mexendo até gelatinizar; evite queimar ou formar grumos.</li>
+              <li>Deixe esfriar completamente antes de aplicar.</li>
+              <li>Aplique uma camada fina na folha seca com pincel macio, esponja ou rolo limpo.</li>
+              <li>Seque completamente. Teste em poucas folhas antes de processar o lote.</li>
+            </ol>
+
+            <div class="dm-block-title" style="font-size:20px;margin-top:28px;">Grupos de comparação</div>
+            <table class="res-table">
+              <thead><tr><th>Amostra</th><th>Formulação</th><th>Objetivo</th></tr></thead>
+              <tbody>
+                <tr><td><strong>A - Controle</strong></td><td>Polpa selecionada, sem aditivos</td><td>Referência base para comparação</td></tr>
+                <tr><td><strong>B - Reserva alcalina</strong></td><td>Polpa + CaCO₃ (3-5 g / 100 g fibra)</td><td>Avaliar pH, retenção mineral, opacidade e resistência</td></tr>
+                <tr><td><strong>C - Escrita/impressão</strong></td><td>Polpa + CaCO₃ + colagem leve com amido</td><td>Avaliar absorção de tinta, impressão e manuseio</td></tr>
+              </tbody>
+            </table>
+            <div class="res-note">Teste a linhaça separadamente em cada grupo — ela altera formação e drenagem. Assim você isola o efeito de cada ingrediente sem confundir os resultados.</div>
+            <div class="res-caution">Amido em excesso pode deixar a folha quebradiça, pegajosa ou suscetível a danos quando úmida. Não é antifúngico — mantenha o papel seco e limpo.</div>
+          </div>
+        </div>
+
+        <!-- Produção -->
+        <div class="paper-sub-panel" id="research-sub-producao">
+          <div class="res-block">
+            <div class="dm-block-title">Sequência de Produção</div>
+            <p class="res-lead">Siga a ordem abaixo e registre receita, data, gramatura e condições de secagem em cada lote. Altere apenas uma variável por vez.</p>
+            <ol class="res-steps res-steps-lg">
+              <li>
+                <strong>Selecionar e preparar as fibras</strong>
+                <span>Retirar contaminantes, desagregar e lavar a polpa conforme a matéria-prima escolhida.</span>
+              </li>
+              <li>
+                <strong>Preparar o vat</strong>
+                <span>Adicionar a polpa à água. Incorporar a dispersão de CaCO₃ de forma uniforme.</span>
+              </li>
+              <li>
+                <strong>Testar a linhaça</strong>
+                <span>Adicionar o extrato coado em pequenas doses. Observar a formação e a drenagem antes de aumentar.</span>
+              </li>
+              <li>
+                <strong>Formar e prensar</strong>
+                <span>Produzir folhas com gramatura consistente. Prensar para remover água e melhorar o contato entre fibras.</span>
+              </li>
+              <li>
+                <strong>Secar completamente</strong>
+                <span>Usar ambiente limpo e ventilado. Não empilhar folhas úmidas.</span>
+              </li>
+              <li>
+                <strong>Aplicar colagem (se necessário)</strong>
+                <span>Colagem superficial com amido apenas em folhas já secas, se o teste de escrita indicar necessidade.</span>
+              </li>
+              <li>
+                <strong>Secar novamente e condicionar</strong>
+                <span>Deixar as folhas estabilizarem em ambiente seco antes de medir, embalar ou imprimir.</span>
+              </li>
+              <li>
+                <strong>Armazenar</strong>
+                <span>Proteger de umidade, calor, luz solar direta, poeira e materiais ácidos.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Testes -->
+        <div class="paper-sub-panel" id="research-sub-testes">
+          <div class="res-block">
+            <div class="dm-block-title">Plano de Testes</div>
+            <p class="res-lead">Comparação de água, polpa, mucilagem de linhaça, carbonato de cálcio e amido superficial. Altere apenas uma variável por vez e faça de preferência 3 folhas por teste.</p>
+
+            <div class="res-note"><strong>Regra principal:</strong> mantenha iguais a origem da polpa, a quantidade de fibra seca, o volume de água, o tamanho do molde, a prensagem e a secagem. Altere somente o ingrediente indicado em cada teste.</div>
+
+            <div class="res-section-title">1. Matriz de testes</div>
+            <table class="res-table">
+              <thead><tr><th>Teste</th><th>O que vai na tina</th><th>Tratamento depois de seca</th><th>O que investiga</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1 - Controle</strong></td><td>Água + polpa</td><td>Nenhum</td><td>Referência para comparar todos os outros.</td></tr>
+                <tr><td><strong>2 - Linhaça</strong></td><td>Água + polpa + mucilagem de linhaça</td><td>Nenhum</td><td>Formação mais uniforme e drenagem mais lenta.</td></tr>
+                <tr><td><strong>3 - CaCO₃</strong></td><td>Água + polpa + carbonato de cálcio</td><td>Nenhum</td><td>Efeito do material de carga e da reserva alcalina.</td></tr>
+                <tr><td><strong>4 - Amido</strong></td><td>Água + polpa</td><td>Uma demão fina de amido na folha seca</td><td>Redução da absorção excessiva de tinta e do espalhamento.</td></tr>
+                <tr><td><strong>5 - Linhaça + CaCO₃</strong></td><td>Água + polpa + linhaça + CaCO₃</td><td>Nenhum</td><td>Se a linhaça e o carbonato funcionam bem juntos.</td></tr>
+                <tr><td><strong>6 - CaCO₃ + amido</strong></td><td>Água + polpa + CaCO₃</td><td>Uma demão fina de amido</td><td>Combinação de carga/reserva alcalina com melhor superfície.</td></tr>
+                <tr><td><strong>7 - Linhaça + amido</strong></td><td>Água + polpa + linhaça</td><td>Uma demão fina de amido</td><td>Se a formação auxiliada pela linhaça combina com a colagem superficial.</td></tr>
+                <tr><td><strong>8 - Linhaça + CaCO₃ + amido</strong></td><td>Água + polpa + linhaça + CaCO₃</td><td>Uma demão fina de amido</td><td>Combinação completa; comparar com os testes 5, 6 e 7.</td></tr>
+                <tr><td><strong>9 - Amido em dose dupla</strong></td><td>Água + polpa</td><td>Duas demãos finas de amido, secando entre elas</td><td>Ver se uma segunda demão melhora ou deixa a folha rígida/frágil.</td></tr>
+              </tbody>
+            </table>
+            <p class="res-small">Os testes 6 a 9 são uma segunda rodada: faça-os depois de observar os testes 1 a 5. Assim você evita gastar material em combinações que já se mostraram ruins.</p>
+
+            <div class="res-section-title">2. Dosagens iniciais</div>
+            <table class="res-table">
+              <thead><tr><th>Ingrediente</th><th>Dose inicial sugerida</th><th>Como preparar e adicionar</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Mucilagem de linhaça</strong></td><td>Comece com 10 ml por litro de água da tina; teste depois 20 ml/L se necessário.</td><td>Extraia com 1 colher de sopa de linhaça em 250 ml de água, aquecendo suavemente por cerca de 10 minutos. Coe ainda morna e deixe esfriar. Adicione aos poucos e anote o volume real usado.</td></tr>
+                <tr><td><strong>Carbonato de cálcio (CaCO₃)</strong></td><td>Comece com 3 g para cada 100 g de fibra seca. Compare depois com 5 g/100 g.</td><td>Use CaCO₃ puro, sem aditivos. Faça uma suspensão em um pouco de água e distribua na polpa. Anote a massa adicionada.</td></tr>
+                <tr><td><strong>Amido para superfície</strong></td><td>Prepare 5 g de amido em 500 ml de água. Comece com uma demão muito fina.</td><td>Misture primeiro em água fria; aqueça mexendo até gelatinizar. Esfrie. Aplique na folha já seca com pincel ou rolinho, em camada uniforme, e seque novamente.</td></tr>
+              </tbody>
+            </table>
+            <div class="res-caution"><strong>Importante:</strong> linhaça é auxiliar de formação, não conservante. Prepare pouca mucilagem, use fresca e descarte se mudar de cheiro ou aparência. Amido e linhaça não impedem mofo; as folhas precisam secar completamente.</div>
+
+            <div class="res-section-title">3. Padronização antes de começar</div>
+            <ul class="res-steps">
+              <li>Escolha uma única fonte de papel para toda a rodada (por ex., papel branco de escritório reciclado).</li>
+              <li>Prepare uma quantidade grande de polpa homogênea e divida em porções iguais para cada teste.</li>
+              <li>Se possível, pese a fibra seca usada em cada porção. Use a mesma massa em todos os testes.</li>
+              <li>Mantenha o mesmo volume de água na tina e misture a polpa do mesmo modo antes de cada folha.</li>
+              <li>Use o mesmo molde, feltro, pressão de prensagem, tempo de drenagem e método de secagem.</li>
+              <li>Identifique cada folha com código no verso ou em etiqueta separada; não escreva sobre a área de teste.</li>
+              <li>Para os testes com amido, separe as folhas depois de secas e aplique o tratamento somente nelas.</li>
+            </ul>
+
+            <div class="res-section-title">4. Ficha de lote</div>
+            <div class="res-card">
+              <div class="res-card-title">Ficha de lote</div>
+              <div class="res-fields">
+                <div class="res-field">Código do teste: <span class="res-blank"></span></div>
+                <div class="res-field">Data: <span class="res-blank"></span></div>
+                <div class="res-field">Tipo/origem da polpa: <span class="res-blank"></span></div>
+                <div class="res-field">Fibra seca (g): <span class="res-blank"></span></div>
+                <div class="res-field">Água na tina (L): <span class="res-blank"></span></div>
+                <div class="res-field">N de folhas: <span class="res-blank"></span></div>
+                <div class="res-field">CaCO₃ usado (g): <span class="res-blank"></span></div>
+                <div class="res-field">Mucilagem usada (ml): <span class="res-blank"></span></div>
+                <div class="res-field">Amido/demãos: <span class="res-blank"></span></div>
+                <div class="res-field">Tempo de secagem: <span class="res-blank"></span></div>
+              </div>
+              <p class="res-card-obs"><strong>Observações durante a fabricação:</strong></p>
+              <div class="res-card-line"></div>
+              <div class="res-card-line"></div>
+            </div>
+
+            <div class="res-section-title">5. Como avaliar as folhas</div>
+            <table class="res-table">
+              <thead><tr><th>Critério</th><th>Como testar</th><th>O que anotar</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Formacao</strong></td><td>Observe a folha contra a luz.</td><td>Uniformidade, falhas, manchas, áreas muito finas ou acúmulo de fibras.</td></tr>
+                <tr><td><strong>Drenagem</strong></td><td>Observe o tempo para a água escoar pelo molde.</td><td>Rápida, média ou lenta; se a polpa se desloca ou acumula.</td></tr>
+                <tr><td><strong>Resistência</strong></td><td>Compare tiras de mesma largura e tamanho; puxe com cuidado.</td><td>Se rasga facilmente, resistência ao rasgo e coesão das fibras.</td></tr>
+                <tr><td><strong>Dobra</strong></td><td>Dobre uma tira sempre do mesmo tamanho.</td><td>Se racha, esfarela ou suporta a dobra.</td></tr>
+                <tr><td><strong>Escrita</strong></td><td>Use a mesma caneta e faça linhas iguais.</td><td>Espalhamento da tinta, falhas, absorção e tempo de secagem.</td></tr>
+                <tr><td><strong>Impressão</strong></td><td>Depois de testar escrita, experimente poucas folhas em impressora compatível.</td><td>Enrosco, pó, curvatura, manchas, transferência e alimentação.</td></tr>
+                <tr><td><strong>Superfície</strong></td><td>Passe a ponta do dedo e observe fibras soltas.</td><td>Aspereza, pó, fibras que se soltam e diferença entre frente e verso.</td></tr>
+                <tr><td><strong>pH</strong></td><td>Meça todas as amostras pelo mesmo método.</td><td>Valor e método. pH isolado não comprova durabilidade.</td></tr>
+                <tr><td><strong>Envelhecimento</strong></td><td>Guarde amostras identificadas em local seco, escuro e estável; compare periodicamente.</td><td>Amarelamento, odor, fragilidade e mudanças de pH/resistência.</td></tr>
+              </tbody>
+            </table>
+            <p class="res-small">Para cada critério, use uma escala simples: 1 = ruim; 2 = fraco; 3 = aceitável; 4 = bom; 5 = muito bom. Registre também comentários.</p>
+
+            <div class="res-section-title">6. Quadro de resultados</div>
+            <table class="res-table res-table-results">
+              <thead><tr><th>Teste</th><th>Formação</th><th>Drenagem</th><th>Resistência</th><th>Dobra</th><th>Escrita</th><th>Impressão</th><th>Superfície</th><th>pH</th><th>Envelhecimento</th><th>Observações</th></tr></thead>
+              <tbody>
+                <tr><td>1 - Controle</td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td></td></tr>
+                <tr><td>2 - Linhaça</td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td></td></tr>
+                <tr><td>3 - CaCO₃</td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td></td></tr>
+                <tr><td>4 - Amido</td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td></td></tr>
+                <tr><td>5 - Linhaça + CaCO₃</td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td></td></tr>
+                <tr><td>6 - CaCO₃ + amido</td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td></td></tr>
+                <tr><td>7 - Linhaça + amido</td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td></td></tr>
+                <tr><td>8 - Linhaça + CaCO₃ + amido</td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td></td></tr>
+                <tr><td>9 - Amido em dose dupla</td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td class="res-score"></td><td></td></tr>
+              </tbody>
+            </table>
+
+            <div class="res-section-title">7. Como interpretar</div>
+            <ul class="res-steps">
+              <li>Se o teste 2 formar folhas melhores, a linhaça pode estar ajudando a suspensão e a formação - isso não significa que preservará o papel.</li>
+              <li>Se o teste 3 melhorar o pH, isso não prova que todo o CaCO₃ ficou retido. A reserva alcalina exige análise própria; parte do material pode sair na água.</li>
+              <li>Se o teste 4 melhorar a escrita, o amido pode estar reduzindo a absorção superficial. Se a folha ficar quebradiça, pegajosa ou com odor, reduza a aplicação.</li>
+              <li>Compare o teste 8 com os testes 5, 6 e 7. Se a combinação completa não superar os testes mais simples, prefira a receita mais simples.</li>
+              <li>Não declare que o papel dura 20-50 anos com base em testes caseiros. A durabilidade exige ensaios apropriados.</li>
+            </ul>
+            <div class="res-note"><strong>Sequência recomendada:</strong> primeiro faça os testes 1 a 5. Escolha as melhores condições de polpa. Depois faça os testes 6 a 9 para avaliar as combinações e a quantidade de amido. Só então produza um lote maior.</div>
+          </div>
+        </div>
+
+        <!-- Conservação -->
+        <div class="paper-sub-panel" id="research-sub-conservacao">
+          <div class="res-block">
+            <div class="dm-block-title">Conservação e Armazenamento</div>
+            <p class="res-lead">A durabilidade do papel depende tanto da produção quanto das condições de guarda. Cuidados simples evitam a maior parte da deterioração.</p>
+
+            <div class="dm-block-title" style="font-size:20px;">Durante a produção</div>
+            <ul class="res-list res-list-spaced">
+              <li>Não deixe polpa diluída parada por longos períodos — limpe o vat e os utensílios após cada uso.</li>
+              <li>Seque as folhas rapidamente e por completo, com circulação de ar e sem contaminação.</li>
+              <li>Nunca empilhe folhas ainda úmidas.</li>
+            </ul>
+
+            <div class="dm-block-title" style="font-size:20px;margin-top:28px;">Armazenamento final</div>
+            <ul class="res-list res-list-spaced">
+              <li>Local fresco, seco, escuro e com umidade relativamente estável.</li>
+              <li>Use pastas, envelopes e caixas próprios para conservação.</li>
+              <li>Evite contato prolongado com papelão ou madeira ácidos.</li>
+              <li>Não use vinagre, limão, açúcar, mel ou óleos essenciais como supostos conservantes — todos são prejudiciais.</li>
+            </ul>
+
+            <div class="res-caution"><strong>Materiais a evitar no armazenamento:</strong> papelão comum, madeira crua, plásticos com PVC, papel jornal e qualquer material com pH ácido podem danificar as folhas ao longo do tempo por migração de compostos ácidos.</div>
+            <div class="res-note">Para coleções de longa duração, use materiais com certificação de conservação (archival). Monitore periodicamente o aspecto, o odor e o pH das folhas armazenadas.</div>
+          </div>
+        </div>
+
+      </div><!-- end panel-research -->
 
 
     </div>
