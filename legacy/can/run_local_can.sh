@@ -1,7 +1,11 @@
 #!/bin/bash
+# Run the Creative GAN locally.
+# Place training images (JPEGs) in can/new_data/ before running.
 
-python3.7 -m venv venv
+set -e
+
+python3 -m venv venv
 source venv/bin/activate
-pip3.7 install -r requirements_can.txt
+pip install -r requirements_can.txt
 
-python3.7 src/main.py
+python3 src/main.py

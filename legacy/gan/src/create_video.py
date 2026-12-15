@@ -54,7 +54,7 @@ class Frames2Videos:
 
         if self.MODE == "jenkins":
 
-            starting = f"{self.DATASET}_test_{data_type}_"
+            starting = f"{self.DATASET}_test_evolution_"
             ending = f"_{self.model_name}"
 
             imgs = [
@@ -93,7 +93,7 @@ class Frames2Videos:
 
                 if self.MODE == "jenkins":
 
-                    file = self.fs.find_one({"filename": img})
+                    file = self.fs.find_one({"filename": img_this})
                     image_bytes = file.read()
                     nparr = np.frombuffer(image_bytes, np.uint8)
                     data = nparr.reshape(self.IMAGE_DIM, self.IMAGE_DIM, 3).astype(np.uint8)

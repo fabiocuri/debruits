@@ -16,7 +16,6 @@ from ..paths import DATA_ROOT, FONTS_DIR, ICONS_DIR, STAMP_EXTRA_BOTTOM, ZINES_D
 from ..utils import (
     auto_split_title,
     fit_and_rotate,
-    fit_and_rotate_rgba,
     flatten_titles,
     load_cfg,
     load_edits,
@@ -104,7 +103,7 @@ def _make_zine_pdf(layout, canvas_w, canvas_h, bw=False, texts=None, fmt="poster
                 rgb = _mt.apply_bc(rgb, gb, gc)
             content = _mt.apply_bc(rgb, bval, cval, do_bw)
             cr, cg, cb = content.split()
-            fitted = fit_and_rotate_rgba(Image.merge("RGBA", (cr, cg, cb, a)), w_a, h_a, rot)
+            fitted = fit_and_rotate(Image.merge("RGBA", (cr, cg, cb, a)), w_a, h_a, rot, alpha=True)
             fr, fg, fb, fa = fitted.split()
             spread.paste(Image.merge("RGB", (fr, fg, fb)), (x_a, y_a), mask=fa)
         else:

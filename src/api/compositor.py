@@ -20,6 +20,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from .paths import CFG_PATH, DATA_ROOT, FINAL_DIR, FONTS_DIR, TMPL_DIR
+from .utils import lang_to_dir
 
 FONT_PATH = FONTS_DIR / "DebruitsRegular-Handwritten.ttf"
 
@@ -70,7 +71,25 @@ def _load_cfg():
     return layout, formats, titles
 
 
-LAYOUT, FORMATS, SERIES_TITLES = _load_cfg()
+# FORMATS is kept at module level for argparse choices in main() and external callers.
+# Individual functions call _load_cfg() per invocation so config changes take effect
+# immediately without restarting the server.
+_layout, FORMATS, _series_titles = _load_cfg()
+
+
+def get_layout() -> dict:
+    """Return current layout config, freshly loaded from disk."""
+    return _load_cfg()[0]
+
+
+def get_formats() -> dict:
+    """Return current formats config, freshly loaded from disk."""
+    return _load_cfg()[1]
+
+
+def get_series_titles() -> dict:
+    """Return current series_titles config, freshly loaded from disk."""
+    return _load_cfg()[2]
 
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
@@ -96,7 +115,7 @@ def place_stamp(canvas: Image.Image, W: int, H: int,
     extra_bottom: fraction of H kept clear below the icon for manual stamping."""
     if not icon_path:
         return
-    L         = LAYOUT
+    L         = get_layout()
     base_size = round(L["stamp_size"] * W)
     x1        = W - round(L["stamp_right"]  * W)
     y1        = H - round(L["stamp_bottom"] * H) - round(extra_bottom * H)
@@ -115,7 +134,7 @@ def place_stamp(canvas: Image.Image, W: int, H: int,
 def build_front(series: str, size_px: tuple, icon_path: str | None = None,
                 icon_scale: float = 1.0) -> Image.Image:
     W, H = size_px
-    L    = LAYOUT
+    L    = get_layout()
     canvas = Image.new("RGBA", (W, H), (255, 255, 255, 255))
     imgs   = collect_images(series)
 
@@ -152,7 +171,7 @@ def build_front_scattered(series: str, size_px: tuple, count: int,
                           forced_path: str | None = None):
     """Return (image, layout) where layout is [{path, x, y, w, h}, ...]."""
     W, H     = size_px
-    L        = LAYOUT
+    L        = get_layout()
     canvas   = Image.new("RGBA", (W, H), (255, 255, 255, 255))
     all_imgs = collect_images(series)
 
@@ -315,7 +334,7 @@ def _wrap_text(text: str, font, max_width: int, draw: ImageDraw.ImageDraw) -> li
 def build_back(series: str, lang: str, size_px: tuple, title: str | None = None,
                footer_text: str | None = None) -> Image.Image:
     W, H = size_px
-    L    = LAYOUT
+    L, _, series_titles = _load_cfg()
     canvas = Image.new("RGBA", (W, H), (255, 255, 255, 255))
     draw   = ImageDraw.Draw(canvas)
     lw     = int(L["line_width"])
@@ -329,7 +348,7 @@ def build_back(series: str, lang: str, size_px: tuple, title: str | None = None,
               fill=(0, 0, 0, 255), width=lw)
 
     if title is None:
-        title = SERIES_TITLES.get(series.upper(), {}).get(lang, series.upper())
+        title = series_titles.get(series.upper(), {}).get(lang, series.upper())
     title_font = load_font(max(10, round(L["title_size"] * H)))
     draw.text((round(L["title_x"] * W), round(L["title_y"] * H)),
               title, font=title_font, fill=(0, 0, 0, 255),
@@ -368,9 +387,10 @@ def _save(img: Image.Image, path: Path) -> None:
 
 
 def main() -> None:
+    formats = get_formats()
     ap = argparse.ArgumentParser(description="Generate DE BRUITS templates.")
     ap.add_argument("series",  help="Series name, e.g. ALGAS")
-    ap.add_argument("format",  choices=list(FORMATS))
+    ap.add_argument("format",  choices=list(formats))
     ap.add_argument("lang",    choices=["pt", "en"])
     ap.add_argument("--side",  choices=["front", "back"], default="front")
     ap.add_argument("--count", type=int, default=None)
@@ -378,10 +398,10 @@ def main() -> None:
     args = ap.parse_args()
 
     series   = args.series.upper()
-    fmt_cfg  = FORMATS[args.format]
+    fmt_cfg  = formats[args.format]
     size_px  = fmt_cfg["size_px"]
     lang     = args.lang
-    lang_dir = "PORTUGUES" if lang == "pt" else "ENGLISH"
+    lang_dir = lang_to_dir(lang)
 
     print(f"\nDE BRUITS - {args.format.upper()} / {lang.upper()} / {series}")
     print("-" * 50)

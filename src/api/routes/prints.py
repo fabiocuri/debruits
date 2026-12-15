@@ -29,7 +29,7 @@ bp = Blueprint("prints", __name__)
 
 def _stamp_pos(W: int, H: int, icon_scale: float, has_icon: bool) -> dict:
     """Compute stamp bounding box in canvas pixels."""
-    L      = _mt.LAYOUT
+    L      = _mt.get_layout()
     s_size = round(round(L["stamp_size"] * W) * (icon_scale if has_icon else 1.0))
     s_x1   = W - round(L["stamp_right"]  * W)
     s_y1   = H - round(L["stamp_bottom"] * H) - round(STAMP_EXTRA_BOTTOM * H)
@@ -52,6 +52,12 @@ def _build_placements(layout: list, bw: bool) -> list:
         }
         for item in layout
     ]
+
+
+def _save_thumb(img: Image.Image, path: Path, W: int, H: int) -> None:
+    """Save a 500-px-wide thumbnail of img at path."""
+    thumb_h = round(H * 500 / W)
+    img.resize((500, thumb_h), Image.LANCZOS).save(str(path), "PNG", compress_level=6)
 
 
 def _images_to_pdf(images: list, size_px: tuple) -> bytes:
@@ -145,7 +151,8 @@ def api_generate():
     blank_theme = (series == "__BLANK__")
 
     try:
-        size_px = _mt.FORMATS.get(fmt, _mt.FORMATS["poster"])["size_px"]
+        formats = _mt.get_formats()
+        size_px = formats.get(fmt, formats["poster"])["size_px"]
         W, H    = size_px
 
         if blank_theme:
@@ -202,7 +209,8 @@ def api_compose():
         return jsonify({"ok": False, "error": "layout and series required"}), 400
 
     try:
-        size_px  = _mt.FORMATS.get(fmt, _mt.FORMATS["poster"])["size_px"]
+        formats  = _mt.get_formats()
+        size_px  = formats.get(fmt, formats["poster"])["size_px"]
         W, H     = size_px
         out_dir  = TMPL_DIR / fmt.upper() / lang_to_dir(lang)
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -227,10 +235,7 @@ def api_compose():
         pdf_path   = out_dir / f"{base_name}.pdf"
         thumb_path = out_dir / f"{base_name}_thumb.png"
         pdf_path.write_bytes(_images_to_pdf([front_img, back_img], size_px))
-
-        thumb_h = round(H * 500 / W)
-        front_img.resize((500, thumb_h), Image.LANCZOS).save(
-            str(thumb_path), "PNG", compress_level=6)
+        _save_thumb(front_img, thumb_path, W, H)
 
         stamp      = _stamp_pos(W, H, icon_scale, bool(icon_name))
         layout_out = [
@@ -260,6 +265,7 @@ def api_refresh_prints():
     back_footers  = cfg.get("back_footer", {})
     series_titles = flatten_titles(cfg.get("series_titles", {}))
 
+    _fmts = _mt.get_formats()
     count, errors = 0, []
     for json_path in sorted(TMPL_DIR.rglob("*.json")):
         try:
@@ -274,8 +280,8 @@ def api_refresh_prints():
         icon_scale  = float(sidecar.get("iconScale", 1.0))
         bw          = bool(sidecar.get("bw", False))
         layout      = sidecar.get("layout", [])
-        size_px     = tuple(sidecar.get(
-            "size_px", list(_mt.FORMATS.get(fmt, _mt.FORMATS["poster"])["size_px"])))
+        size_px = tuple(sidecar.get(
+            "size_px", list(_fmts.get(fmt, _fmts["poster"])["size_px"])))
         blank_theme = (series == "__BLANK__")
         if not series or (not layout and not blank_theme):
             continue
@@ -291,9 +297,7 @@ def api_refresh_prints():
             W, H = size_px
             json_path.with_suffix(".pdf").write_bytes(
                 _images_to_pdf([front_img, back_img], size_px))
-            thumb_h = round(H * 500 / W)
-            front_img.resize((500, thumb_h), Image.LANCZOS).save(
-                str(json_path.with_name(json_path.stem + "_thumb.png")), "PNG", compress_level=6)
+            _save_thumb(front_img, json_path.with_name(json_path.stem + "_thumb.png"), W, H)
             count += 1
         except Exception as e:
             errors.append(f"{json_path.stem}: {e}")

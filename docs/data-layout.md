@@ -20,6 +20,8 @@ data/
 │       │   └── ALGAS_icon_thumb.png
 │       └── FRANCAIS/
 │           └── PLANTAS_icon.pdf
-└── Zines/
-    └── FRUTAS_YYYYMMDD_HHMMSS.pdf       ← saved zine PDF
+├── Zines/
+│   └── FRUTAS_YYYYMMDD_HHMMSS.pdf       ← saved zine PDF
+└── Edits/
+    └── edits.json                        ← per-image brightness/contrast overrides
 ```

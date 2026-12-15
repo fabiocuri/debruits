@@ -1999,77 +1999,58 @@ async function deleteSelectedPrints() {
   }
 }
 
-async function downloadAllPrints(btn) {
-  const saved = S.prints.filter(t => t.path);
-  if (!saved.length) { alert('No saved prints to download.'); return; }
+async function _downloadAllZip(btn, url, filename) {
   btn.disabled = true; btn.textContent = 'Packing…';
   try {
-    const res = await fetch('/api/download-all');
+    const res = await fetch(url);
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
       alert(err.error || 'Download failed');
       return;
     }
     const blob = await res.blob();
-    const url  = URL.createObjectURL(blob);
     const a    = document.createElement('a');
-    a.href = url; a.download = 'DE_BRUITS_HQ.zip';
+    a.href     = URL.createObjectURL(blob);
+    a.download = filename;
     document.body.appendChild(a); a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    URL.revokeObjectURL(a.href);
   } catch (_) { alert('Download failed'); }
   finally { btn.disabled = false; btn.textContent = 'Download All'; }
+}
+
+async function downloadAllPrints(btn) {
+  if (!S.prints.filter(t => t.path).length) { alert('No saved prints to download.'); return; }
+  await _downloadAllZip(btn, '/api/download-all', 'DE_BRUITS_HQ.zip');
 }
 
 async function downloadAllZines(btn) {
-  btn.disabled = true; btn.textContent = 'Packing…';
+  await _downloadAllZip(btn, '/api/zines/download-all', 'DE_BRUITS_ZINES.zip');
+}
+
+async function _refreshPanel(btn, url, onSuccess) {
+  btn.disabled = true; btn.textContent = 'Refreshing…';
   try {
-    const res = await fetch('/api/zines/download-all');
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      alert(err.error || 'Download failed');
-      return;
-    }
-    const blob = await res.blob();
-    const url  = URL.createObjectURL(blob);
-    const a    = document.createElement('a');
-    a.href = url; a.download = 'DE_BRUITS_ZINES.zip';
-    document.body.appendChild(a); a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  } catch (_) { alert('Download failed'); }
-  finally { btn.disabled = false; btn.textContent = 'Download All'; }
+    const res = await POST(url, {});
+    if (res.ok) { await onSuccess(res); btn.textContent = `Done (${res.count})`; }
+    else btn.textContent = 'Error';
+  } catch { btn.textContent = 'Error'; }
+  setTimeout(() => { btn.disabled = false; btn.textContent = 'Refresh'; }, 2500);
 }
 
 async function refreshPrints(btn) {
-  btn.disabled = true; btn.textContent = 'Refreshing…';
-  try {
-    const res = await POST('/api/refresh-prints', {});
-    if (res.ok) {
-      S.prints = await GET('/api/templates');
-      refreshPrintSeries();
-      renderPrints();
-      btn.textContent = `Done (${res.count})`;
-    } else {
-      btn.textContent = 'Error';
-    }
-  } catch { btn.textContent = 'Error'; }
-  setTimeout(() => { btn.disabled = false; btn.textContent = 'Refresh'; }, 2500);
+  await _refreshPanel(btn, '/api/refresh-prints', async () => {
+    S.prints = await GET('/api/templates');
+    refreshPrintSeries();
+    renderPrints();
+  });
 }
 
 async function refreshZines(btn) {
-  btn.disabled = true; btn.textContent = 'Refreshing…';
-  try {
-    const res = await POST('/api/refresh-zines', {});
-    if (res.ok) {
-      S.zines = await GET('/api/zines');
-      renderZinesGrid();
-      btn.textContent = `Done (${res.count})`;
-    } else {
-      btn.textContent = 'Error';
-    }
-  } catch { btn.textContent = 'Error'; }
-  setTimeout(() => { btn.disabled = false; btn.textContent = 'Refresh'; }, 2500);
+  await _refreshPanel(btn, '/api/refresh-zines', async () => {
+    S.zines = await GET('/api/zines');
+    renderZinesGrid();
+  });
 }
 
 function selectAllPrints() {

@@ -15,7 +15,7 @@ def api_config():
         return jsonify({"ok": True})
     cfg = normalize_titles(load_cfg())
     st = cfg.setdefault("series_titles", {})
-    for series, langs in _mt.SERIES_TITLES.items():
+    for series, langs in _mt.get_series_titles().items():
         for lang, default_title in langs.items():
             if default_title:
                 arr = st.setdefault(series, {}).setdefault(lang, [])

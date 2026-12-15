@@ -12,6 +12,7 @@
 | GET | `/api/covers/<series>` | List Cover/<series>/ photos |
 | GET | `/api/icons` | List stamp icons |
 | GET/PUT | `/api/thumbnails` | Per-series thumbnail overrides |
+| GET/PUT/DELETE | `/api/edits` | Per-image brightness/contrast overrides |
 | GET | `/api/templates` | List saved prints |
 | DELETE | `/api/templates` | Delete prints |
 | GET | `/api/layout-data/<path>` | Sidecar JSON for a saved print |

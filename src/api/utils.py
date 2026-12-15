@@ -171,31 +171,29 @@ def png_to_pdf_bytes(path: Path) -> bytes:
 
 # ── Image helpers ──────────────────────────────────────────────────────────────
 
-def fit_and_rotate(img: Image.Image, w: int, h: int, rot: float) -> Image.Image:
-    """Fit img into w x h (object-fit: contain), then rotate in-place."""
+def fit_and_rotate(
+    img: Image.Image, w: int, h: int, rot: float, *, alpha: bool = False
+) -> Image.Image:
+    """Fit img into w x h (object-fit: contain), then rotate in-place.
+
+    Pass alpha=True to preserve transparency (input must be RGBA).
+    """
     ratio = min(w / img.width, h / img.height)
     fw = max(1, round(img.width  * ratio))
     fh = max(1, round(img.height * ratio))
     resized = img.resize((fw, fh), Image.LANCZOS)
-    cell = Image.new("RGB", (w, h), (255, 255, 255))
-    cell.paste(resized, ((w - fw) // 2, (h - fh) // 2))
-    if rot:
-        cell = cell.rotate(-rot, expand=False, resample=Image.BICUBIC,
-                           fillcolor=(255, 255, 255))
-    return cell
-
-
-def fit_and_rotate_rgba(img_rgba: Image.Image, w: int, h: int, rot: float) -> Image.Image:
-    """Like fit_and_rotate but preserves alpha."""
-    ratio = min(w / img_rgba.width, h / img_rgba.height)
-    fw = max(1, round(img_rgba.width  * ratio))
-    fh = max(1, round(img_rgba.height * ratio))
-    resized = img_rgba.resize((fw, fh), Image.LANCZOS)
-    r, g, b_ch, a = resized.split()
-    a = a.point(lambda v: 255 if v > 127 else 0)
-    resized = Image.merge("RGBA", (r, g, b_ch, a))
-    cell = Image.new("RGBA", (w, h), (255, 255, 255, 0))
-    cell.paste(resized, ((w - fw) // 2, (h - fh) // 2), mask=a)
-    if rot:
-        cell = cell.rotate(-rot, expand=False, resample=Image.BICUBIC)
+    if alpha:
+        r, g, b_ch, a = resized.split()
+        a = a.point(lambda v: 255 if v > 127 else 0)
+        resized = Image.merge("RGBA", (r, g, b_ch, a))
+        cell = Image.new("RGBA", (w, h), (255, 255, 255, 0))
+        cell.paste(resized, ((w - fw) // 2, (h - fh) // 2), mask=a)
+        if rot:
+            cell = cell.rotate(-rot, expand=False, resample=Image.BICUBIC)
+    else:
+        cell = Image.new("RGB", (w, h), (255, 255, 255))
+        cell.paste(resized, ((w - fw) // 2, (h - fh) // 2))
+        if rot:
+            cell = cell.rotate(-rot, expand=False, resample=Image.BICUBIC,
+                               fillcolor=(255, 255, 255))
     return cell

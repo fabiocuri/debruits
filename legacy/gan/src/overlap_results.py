@@ -45,7 +45,7 @@ class Overlap:
                 os.listdir(f"{self.images_path}/{self.folder_2}/inference/")
             )
 
-            image_1 = cv2.imread(f"{self.images_path}/{self.folder_1}/inference/{file}")
+            image_1 = cv2.imread(f"{self.images_path}/{self.folder_2}/inference/{file}")
 
             overlap = cv2.addWeighted(image_0, 1, image_1, 1, 0)
 

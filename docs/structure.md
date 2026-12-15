@@ -34,7 +34,8 @@ debruits/
 │   ├── Cover/                   Cover photos   e.g. Cover/ALGAS/
 │   ├── Templates/               Saved print PDFs + sidecars
 │   ├── Zines/                   Saved zine PDFs + sidecars
-│   ├── icons/                   Stamp icon PNGs (PNG with transparency)
+│   ├── Icons/                   Stamp icon PNGs (PNG with transparency)
+│   ├── Edits/                   Per-image brightness/contrast overrides (edits.json)
 │   └── config.json              Live config — auto-seeded from src/config.json
 │
 ├── legacy/                      Archived ML experiments (CAN, GAN)
