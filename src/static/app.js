@@ -576,6 +576,8 @@ function closeGenModal() {
   S.gen.selectedImage = null;
   document.getElementById('gen-image-picker-row').classList.add('hidden');
   S.gen.customTitle = null;
+  const saveBtn = document.getElementById('gen-save-btn');
+  saveBtn.disabled = false; saveBtn.textContent = 'Save';
 }
 
 async function openEditModal(t) {
